@@ -1,13 +1,11 @@
 package com.example.ecommerceproject.Service;
 
 import com.example.ecommerceproject.Model.User;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 
 @Service
-@RequiredArgsConstructor
 public class UserService {
 
     ArrayList<User> users =new ArrayList<>();
