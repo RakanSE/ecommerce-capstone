@@ -38,4 +38,25 @@ public class MerchantStockService {
         return false;
     }
 
+    public MerchantStock getStock(String productId, String merchantId){
+        for (MerchantStock merchantStock : merchantStocks){
+            if (merchantStock.getProductId().equals(productId) && merchantStock.getMerchantId().equals(merchantId)){
+                return merchantStock;
+            }
+        }
+        return null;
+    }
+
+    public String addStock(String productId, String merchantId, int amount){
+        if (amount <= 0){
+            return "Amount should be more than zero";
+        }
+        MerchantStock merchantStock = getStock(productId, merchantId);
+        if (merchantStock == null) {
+            return "Stock not found";
+        }
+        merchantStock.setStock(merchantStock.getStock() + amount);
+        return "Stock Added";
+    }
+
 }
