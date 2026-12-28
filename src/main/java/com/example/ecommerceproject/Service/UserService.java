@@ -81,4 +81,17 @@ public class UserService {
         user.setBalance(user.getBalance() - product.getPrice());
         return "Product purchased";
     }
+
+    public String topUpBalance(String userId, int amount){
+        if (amount <= 0){
+            return "Amount should be more than zero";
+        }
+        for (User user : users){
+            if (user.getId().equals(userId)){
+                user.setBalance(user.getBalance() + amount);
+                return "Balance updated";
+            }
+        }
+        return "User not found";
+    }
 }

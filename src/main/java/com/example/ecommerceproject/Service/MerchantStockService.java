@@ -59,4 +59,14 @@ public class MerchantStockService {
         return "Stock Added";
     }
 
+    public ArrayList<MerchantStock> getMerchantStocks(String merchantId){
+        ArrayList<MerchantStock> result = new ArrayList<>();
+        for (MerchantStock merchantStock : merchantStocks){
+            if (merchantStock.getMerchantId().equals(merchantId)){
+                result.add(merchantStock);
+            }
+        }
+        return result;
+    }
+
 }

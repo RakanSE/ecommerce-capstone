@@ -61,4 +61,9 @@ public class MerchantStockController {
         }
         return ResponseEntity.status(400).body(new ApiResponse(result));
     }
+
+    @GetMapping("/merchant/{merchantId}")
+    public ResponseEntity<?> getMerchantStocks(@PathVariable String merchantId){
+        return ResponseEntity.status(200).body(merchantStockService.getMerchantStocks(merchantId));
+    }
 }

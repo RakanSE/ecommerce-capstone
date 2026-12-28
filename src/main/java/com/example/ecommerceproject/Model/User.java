@@ -25,7 +25,7 @@ public class User {
     private String email;
 
     @NotEmpty(message = "Role cannot be empty")
-    @Pattern(regexp = "^(Admin|Customer)$")
+    @Pattern(regexp = "^(Admin|Customer)$", message = "Role must be Admin or Customer")
     private String role;
 
     @NotNull(message = "Balance cannot be empty")
