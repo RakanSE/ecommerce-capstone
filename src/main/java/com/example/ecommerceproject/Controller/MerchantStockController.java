@@ -53,4 +53,17 @@ public class MerchantStockController {
         return ResponseEntity.status(400).body(new ApiResponse("Stock not found"));
     }
 
+    @PutMapping("/add-stock/{productId}/{merchantId}/{amount}")
+    public ResponseEntity<?> addStock(@PathVariable String productId, @PathVariable String merchantId, @PathVariable int amount){
+        String result = merchantStockService.addStock(productId, merchantId, amount);
+        if (result.equals("Stock Added")){
+            return ResponseEntity.status(200).body(new ApiResponse(result));
+        }
+        return ResponseEntity.status(400).body(new ApiResponse(result));
+    }
+
+    @GetMapping("/merchant/{merchantId}")
+    public ResponseEntity<?> getMerchantStocks(@PathVariable String merchantId){
+        return ResponseEntity.status(200).body(merchantStockService.getMerchantStocks(merchantId));
+    }
 }

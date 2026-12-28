@@ -53,4 +53,19 @@ public class ProductController {
         return ResponseEntity.status(400).body(new ApiResponse("Product not found"));
     }
 
+    @GetMapping("/category/{categoryId}")
+    public ResponseEntity<?> getProductsByCategory(@PathVariable String categoryId){
+        return ResponseEntity.status(200).body(productService.getProductsByCategory(categoryId));
+    }
+
+    @GetMapping("/price/{min}/{max}")
+    public ResponseEntity<?> getProductsByPrice(@PathVariable int min, @PathVariable int max){
+        return ResponseEntity.status(200).body(productService.getProductsByPrice(min, max));
+    }
+
+    @GetMapping("/search/{name}")
+    public ResponseEntity<?> searchProduct(@PathVariable String name){
+        return ResponseEntity.status(200).body(productService.searchProduct(name));
+    }
+
 }
